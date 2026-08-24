@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Água: Ciência, Vida e Consumo Consciente</title>
+ 
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+ 
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+   
+    body {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0d2137 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: 'Open Sans', system-ui, sans-serif;
+      color: #1a1a1a;
+      overflow-x: hidden;
+      padding: 10px 8px 20px;
+    }
+   
+    h1.title-main {
+      font-family: 'Poppins', sans-serif;
+      color: #e0f2fe;
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      margin: 8px 0 6px;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      font-weight: 700;
+      padding: 0 10px;
+    }
+   
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #bae6fd;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+   
+    .controls button {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-family: 'Poppins', sans-serif;
+      transition: background 0.2s;
+      min-width: 90px;
+    }
+   
+    .controls button:hover { background: #0369a1; }
+   
+    #book-container {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+   
+    #book {
+      margin: 0 auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+   
+    .page {
+      background: #f8fafc;
+      padding: 18px 20px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+   
+    /* Fundo sutil de água nas páginas de conteúdo */
+    .page:not(.page-cover) {
+      background-image: linear-gradient(rgba(248,250,252,0.93), rgba(248,250,252,0.93)),
+                        url('https://images.unsplash.com/photo-1505118380757-91f5f8136c02?w=800&q=80');
+    }
+   
+    .page-cover {
+      background: linear-gradient(160deg, rgba(12,74,110,0.85) 0%, rgba(3,105,161,0.8) 40%, rgba(14,165,233,0.75) 100%),
+                  url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=900&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+    }
+   
+    .page-cover h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      font-weight: 800;
+    }
+   
+    .page-cover .subtitle {
+      font-size: clamp(0.85rem, 2.8vw, 0.98rem);
+      opacity: 0.95;
+      margin-bottom: 20px;
+      line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+   
+    .page-cover .subjects {
+      background: rgba(255,255,255,0.25);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-bottom: 25px;
+      font-family: 'Poppins', sans-serif;
+      backdrop-filter: blur(4px);
+    }
+   
+    .page-cover .year {
+      font-size: 1rem;
+      opacity: 0.9;
+      font-family: 'Poppins', sans-serif;
+    }
+   
+    .page-content h2 {
+      font-family: 'Poppins', sans-serif;
+      color: #0369a1;
+      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      margin-bottom: 10px;
+      border-bottom: 3px solid #0ea5e9;
+      padding-bottom: 5px;
+      font-weight: 700;
+    }
+   
+    .page-content h3 {
+      font-family: 'Poppins', sans-serif;
+      color: #0c4a6e;
+      font-size: clamp(0.95rem, 3vw, 1.02rem);
+      margin: 12px 0 6px;
+      font-weight: 600;
+    }
+   
+    .page-content p, .page-content li {
+      font-size: clamp(0.78rem, 2.6vw, 0.84rem);
+      line-height: 1.48;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+   
+    .page-content ul {
+      margin-left: 16px;
+      margin-bottom: 8px;
+    }
+   
+    .highlight {
+      background: rgba(224,242,254,0.95);
+      border-left: 4px solid #0284c7;
+      padding: 8px 12px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+      font-size: clamp(0.76rem, 2.5vw, 0.82rem);
+    }
+   
+    .box-voce-sabia {
+      background: rgba(254,249,195,0.95);
+      border: 2px solid #facc15;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: clamp(0.76rem, 2.5vw, 0.82rem);
+    }
+   
+    .box-voce-sabia strong {
+      color: #854d0e;
+      font-family: 'Poppins', sans-serif;
+    }
+   
+    .box-desafio {
+      background: rgba(240,253,244,0.95);
+      border: 2px solid #22c55e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: clamp(0.76rem, 2.5vw, 0.82rem);
+    }
+   
+    .box-desafio strong {
+      color: #166534;
+      font-family: 'Poppins', sans-serif;
+    }
+   
+    .page-footer {
+      position: absolute;
+      bottom: 8px;
+      right: 14px;
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+   
+    .info-aluno {
+      background: rgba(224,242,254,0.95);
+      color: #0c4a6e;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-align: left;
+      font-size: clamp(0.8rem, 2.8vw, 0.88rem);
+      line-height: 1.7;
+      margin-top: 6px;
+    }
+   
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: clamp(0.72rem, 2.4vw, 0.8rem);
+      background: rgba(255,255,255,0.85);
+    }
+   
+    table th, table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: left;
+    }
+   
+    table th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+   
+    .calc {
+      background: rgba(241,245,249,0.95);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      margin: 5px 0;
+      font-size: clamp(0.75rem, 2.5vw, 0.82rem);
+    }
+   
+    .dicas-num {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: flex-start;
+    }
+   
+    .dicas-num span {
+      background: #0284c7;
+      color: white;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+   
+    .dicas-num strong {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== AJUSTES PARA CELULAR ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 6px 4px 16px;
+      }
+     
+      .page {
+        padding: 14px 14px;
+      }
+     
+      .page-cover {
+        padding: 24px 16px;
+      }
+     
+      .controls button {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+      }
+     
+      .page-content p, .page-content li {
+        line-height: 1.45;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="title-main">💧 Água: Ciência, Vida e Consumo Consciente</h1>
+
+  <div class="controls">
+    <button onclick="pageFlip.flipPrev()">◀ Anterior</button>
+    <span><span id="page-current">1</span> / <span id="page-total">-</span></span>
+    <button onclick="pageFlip.flipNext()">Próxima ▶</button>
+  </div>
+
+  <div id="book-container">
+    <div id="book">
+
+      <!-- 1. CAPA -->
+      <div class="page page-cover" data-density="hard">
+        <div>
+          <div class="subjects">Matemática • Química • Biologia</div>
+          <h1>ÁGUA:<br>CIÊNCIA, VIDA E<br>CONSUMO CONSCIENTE</h1>
+          <p class="subtitle">Revista educativa sobre a importância da água,<br>o desperdício, sua composição química<br>e seus componentes biológicos</p>
+          <p class="year">2026</p>
+        </div>
+      </div>
+
+      <!-- 2. IDENTIFICAÇÃO + APRESENTAÇÃO -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Identificação</h2>
+          <div class="info-aluno">
+            <p><strong>Nome do(a) aluno(a):</strong> Anna Luíza</p>
+            <p><strong>Turma:</strong> 1ª série</p>
+            <p><strong>Escola:</strong> Colégio Estadual Arnaldo Busato</p>
+            <p><strong>Professores:</strong> Gustavo, Sandra e Flávia</p>
+            <p><strong>Ano:</strong> 2026</p>
+          </div>
+          <h3>Apresentação</h3>
+          <p>A água está presente em praticamente todos os ambientes e é indispensável para a existência da vida. Ela participa do funcionamento dos organismos, dos ciclos naturais, da produção de alimentos, da indústria e de inúmeras atividades do nosso cotidiano.</p>
+          <p>Apesar de sua importância, a água pode ser desperdiçada e contaminada por diferentes atividades humanas. Por isso, compreender suas características é também compreender a responsabilidade que temos em relação ao meio ambiente.</p>
+          <p>Esta revista apresenta o tema da água de maneira interdisciplinar, relacionando conhecimentos de <strong>Biologia</strong>, <strong>Química</strong> e <strong>Matemática</strong>.</p>
+          <p>Na Biologia, veremos a importância da água para os seres vivos e a presença de organismos que podem contaminar a água. Na Química, estudaremos a molécula da água, suas propriedades e alguns componentes químicos presentes na água. Na Matemática, utilizaremos números, porcentagens, medidas, gráficos e cálculos para compreender o consumo e o desperdício.</p>
+          <p>O objetivo é mostrar que a ciência está presente em situações simples do nosso dia a dia e que pequenas atitudes podem contribuir para um uso mais consciente desse recurso.</p>
+        </div>
+        <div class="page-footer">2</div>
+      </div>
+
+      <!-- 3. SUMÁRIO -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Sumário</h2>
+          <ul style="list-style:none; margin-left:0; line-height:1.85; font-size:0.9rem;">
+            <li>01. Introdução — Água: um recurso essencial</li>
+            <li>02. Capítulo 1 — A água na Biologia</li>
+            <li>03. Capítulo 2 — A água na Química</li>
+            <li>04. Capítulo 3 — Água, Matemática e desperdício</li>
+            <li>05. Dicas: como economizar água</li>
+            <li>06. Conclusão</li>
+            <li>07. Referências</li>
+          </ul>
+          <br>
+          <div class="highlight">
+            <strong>Objetivo da revista:</strong> Mostrar que a ciência está presente em situações simples do nosso dia a dia e que pequenas atitudes podem contribuir para um uso mais consciente desse recurso essencial.
+          </div>
+        </div>
+        <div class="page-footer">3</div>
+      </div>
+
+      <!-- 4. INTRODUÇÃO -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Introdução — Água: um recurso essencial</h2>
+          <h3>Por que a água é tão importante?</h3>
+          <p>A água é essencial para a vida e participa de processos naturais, biológicos e sociais. Ela pode ser encontrada nos oceanos, rios, lagos, geleiras, no subsolo e na atmosfera. Também está presente nos organismos vivos.</p>
+          <p>A água circula continuamente pelo planeta por meio do <strong>ciclo hidrológico</strong>. Nesse ciclo acontecem processos como evaporação, condensação, precipitação, infiltração e escoamento. A atividade humana também interfere nesse ciclo, principalmente por meio da urbanização, agricultura, indústria, retirada de água e poluição.</p>
+          <p>Embora exista uma grande quantidade de água na Terra, a maior parte é salgada. De acordo com o USGS, os oceanos armazenam aproximadamente <strong>96%</strong> de toda a água existente no planeta. A água doce está distribuída principalmente em geleiras e águas subterrâneas. Rios e lagos representam uma parcela muito pequena do total.</p>
+          <div class="highlight">
+            Isso ajuda a explicar por que devemos evitar o desperdício e cuidar das fontes de água.
+          </div>
+        </div>
+        <div class="page-footer">4</div>
+      </div>
+
+      <!-- 5. BIOLOGIA 1 -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Capítulo 1 — A água na Biologia</h2>
+          <h3>A água e os seres vivos</h3>
+          <p>A água é fundamental para os seres vivos porque participa de inúmeras funções biológicas.</p>
+          <p><strong>Nos seres humanos</strong>, ela contribui para o transporte de substâncias, a regulação da temperatura corporal, a eliminação de resíduos e o funcionamento de diversas reações metabólicas.</p>
+          <p><strong>Nas plantas</strong>, a água participa da fotossíntese, ajuda no transporte de sais minerais e mantém a estrutura das células vegetais.</p>
+          <p><strong>Nos animais e nos microrganismos</strong>, também é essencial para o funcionamento das células e para a realização de processos metabólicos.</p>
+          <h3>Água dentro das células</h3>
+          <p>As células são constituídas por diferentes substâncias, e a água possui papel fundamental no meio celular. Muitas reações químicas necessárias à manutenção da vida acontecem em ambientes aquosos.</p>
+          <div class="highlight">
+            Podemos pensar na água como um dos principais meios onde ocorre a atividade química da vida.
+          </div>
+        </div>
+        <div class="page-footer">5</div>
+      </div>
+
+      <!-- 6. BIOLOGIA 2 -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Capítulo 1 — Continuação</h2>
+          <h3>Componentes biológicos da água</h3>
+          <p>A água presente na natureza não é necessariamente formada apenas por moléculas de H₂O. Ela pode conter diferentes organismos e materiais biológicos.</p>
+          <p>Entre os <strong>contaminantes biológicos</strong> podem estar:</p>
+          <ul>
+            <li>bactérias</li>
+            <li>vírus</li>
+            <li>protozoários</li>
+            <li>parasitas</li>
+            <li>algas e outros microrganismos</li>
+          </ul>
+          <p>A EPA classifica esses organismos como contaminantes microbiológicos. A OMS destaca que a contaminação da água por fezes representa um dos maiores riscos à segurança da água potável.</p>
+          <h3>Água e saúde</h3>
+          <p>Quando uma fonte de água é contaminada por microrganismos patogênicos, pode existir risco de doenças como: diarreia, cólera, disenteria, hepatite A, febre tifoide e poliomielite.</p>
+          <p>Por isso, o tratamento e o monitoramento da qualidade da água são fundamentais para a proteção da saúde pública.</p>
+        </div>
+        <div class="page-footer">6</div>
+      </div>
+
+      <!-- 7. QUÍMICA 1 -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Capítulo 2 — A água na Química</h2>
+          <h3>A molécula da água</h3>
+          <p style="font-size:1.5rem; text-align:center; margin:12px 0; color:#0369a1; font-family:'Poppins',sans-serif;"><strong>H₂O</strong></p>
+          <p>Isso significa que uma molécula de água é formada por <strong>dois átomos de hidrogênio (H)</strong> ligados a <strong>um átomo de oxigênio (O)</strong>. A água possui propriedades químicas e físicas que fazem dela uma substância fundamental para a vida.</p>
+          <p>Ela pode ser encontrada em três estados físicos:</p>
+          <table>
+            <tr><th>Estado</th><th>Exemplo</th></tr>
+            <tr><td>Sólido</td><td>Gelo</td></tr>
+            <tr><td>Líquido</td><td>Água</td></tr>
+            <tr><td>Gasoso</td><td>Vapor de água</td></tr>
+          </table>
+          <p>Essas mudanças de estado estão relacionadas ao ciclo da água.</p>
+          <h3>A água não está sempre “pura”</h3>
+          <p>A água encontrada na natureza pode conter substâncias dissolvidas ou partículas suspensas. Entre os componentes químicos que podem estar presentes estão: sais minerais, cálcio, magnésio, sódio, potássio, cloretos, sulfatos, nitratos, fluoretos, metais, compostos orgânicos e substâncias provenientes de atividades agrícolas e industriais.</p>
+        </div>
+        <div class="page-footer">7</div>
+      </div>
+
+      <!-- 8. QUÍMICA 2 -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Capítulo 2 — Continuação</h2>
+          <p>Algumas substâncias químicas ocorrem naturalmente, enquanto outras podem chegar à água como resultado das atividades humanas. A OMS destaca, por exemplo, a importância de substâncias como arsênio e fluoreto em determinadas águas subterrâneas, além da possibilidade de presença de chumbo associado a componentes do sistema de abastecimento.</p>
+          <h3>Contaminantes químicos</h3>
+          <p>Os contaminantes químicos podem ser elementos ou compostos. Eles podem ocorrer naturalmente ou ser introduzidos pela atividade humana. Exemplos incluem:</p>
+          <table>
+            <tr><th>Tipo</th><th>Origem / Observação</th></tr>
+            <tr><td>Pesticidas</td><td>Atividade agrícola</td></tr>
+            <tr><td>Nitratos</td><td>Fertilizantes e resíduos</td></tr>
+            <tr><td>Metais</td><td>Fontes naturais ou humanas</td></tr>
+            <tr><td>Sais</td><td>Podem alterar características da água</td></tr>
+            <tr><td>Substâncias industriais</td><td>Falta de controle adequado</td></tr>
+          </table>
+          <div class="highlight">
+            A presença de uma substância não significa automaticamente que a água seja perigosa: a avaliação depende da substância, da concentração, do tempo de exposição e das características da população exposta.
+          </div>
+        </div>
+        <div class="page-footer">8</div>
+      </div>
+
+      <!-- 9. VOCÊ SABIA + MATEMÁTICA -->
+      <div class="page">
+        <div class="page-content">
+          <div class="box-voce-sabia">
+            <strong>💡 VOCÊ SABIA?</strong><br>
+            A água pode mudar de estado sem desaparecer! Quando a água evapora, suas moléculas passam para o estado gasoso. Posteriormente, o vapor pode se condensar, formando pequenas gotas de água e contribuindo para a formação das nuvens.
+          </div>
+          <h2>Capítulo 3 — Água, Matemática e desperdício</h2>
+          <h3>Onde entra a Matemática?</h3>
+          <p>A Matemática ajuda a compreender quanto consumimos e quanto desperdiçamos. Podemos utilizar: litros, metros cúbicos, porcentagens, médias, proporções, gráficos, tabelas e estimativas.</p>
+          <div class="highlight">
+            <strong>1 metro cúbico (m³) = 1.000 litros</strong>
+          </div>
+          <p><strong>Exemplo:</strong> Uma residência consumiu 12 m³ de água.</p>
+          <div class="calc">12 × 1.000 = 12.000 litros</div>
+        </div>
+        <div class="page-footer">9</div>
+      </div>
+
+      <!-- 10. CÁLCULO DE DESPERDÍCIO -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Capítulo 3 — Continuação</h2>
+          <h3>Calculando o desperdício</h3>
+          <p>Imagine uma torneira com vazamento que desperdiça 1 litro a cada 10 minutos:</p>
+          <div class="calc">Em 1 hora: 60 ÷ 10 = 6 litros</div>
+          <div class="calc">Em 24 horas: 6 × 24 = 144 litros/dia</div>
+          <div class="calc">Em 30 dias: 144 × 30 = 4.320 litros</div>
+          <p>Um pequeno vazamento pode representar milhares de litros desperdiçados em um mês.</p>
+          <div class="highlight">
+            <strong>Importante:</strong> esse é um exemplo matemático. O desperdício real depende da intensidade do vazamento.
+          </div>
+          <h3>Desperdício × Consumo consciente</h3>
+          <p>O desperdício pode ocorrer por: torneiras abertas, vazamentos, banhos demorados, lavagem de calçadas com mangueira, irrigação inadequada e falta de manutenção.</p>
+          <div class="highlight">
+            Economizar água não significa deixar de utilizá-la. Significa utilizar somente a quantidade necessária e evitar perdas.
+          </div>
+        </div>
+        <div class="page-footer">10</div>
+      </div>
+
+      <!-- 11. DESAFIO MATEMÁTICO -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Desafio Matemático</h2>
+          <div class="box-desafio">
+            <strong>🧮 DESAFIO MATEMÁTICO</strong><br><br>
+            Uma escola possui 10 torneiras. Cada uma desperdiça 0,5 litro por minuto quando fica aberta sem necessidade.<br><br>
+            <strong>Pergunta 1:</strong> Quanto é desperdiçado por todas em 1 minuto?<br>
+            <div class="calc">10 × 0,5 = 5 litros</div>
+            <strong>Pergunta 2:</strong> Em 60 minutos?<br>
+            <div class="calc">5 × 60 = 300 litros</div>
+            <strong>Pergunta 3:</strong> Em 5 dias (1 hora por dia)?<br>
+            <div class="calc">300 × 5 = 1.500 litros</div>
+            <br>
+            <strong>Resultado: 1.500 litros em cinco dias!</strong>
+          </div>
+          <p>Esse exercício mostra como a Matemática transforma uma situação cotidiana em números que ajudam a visualizar o impacto do desperdício.</p>
+        </div>
+        <div class="page-footer">11</div>
+      </div>
+
+      <!-- 12. DICAS -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Dicas: como economizar água</h2>
+          <p>Um passo a passo para o dia a dia:</p>
+          <div class="dicas-num"><span>1</span><div><strong>Verifique vazamentos</strong><br>Observe torneiras, vasos, chuveiros e tubulações. Repare o problema o quanto antes.</div></div>
+          <div class="dicas-num"><span>2</span><div><strong>Feche a torneira</strong><br>Ao escovar os dentes ou ensaboar as mãos, mantenha a torneira fechada.</div></div>
+          <div class="dicas-num"><span>3</span><div><strong>Reduza o tempo de banho</strong><br>Um banho mais curto diminui bastante o volume utilizado.</div></div>
+          <div class="dicas-num"><span>4</span><div><strong>Reaproveite quando for seguro</strong><br>Use água de maneira planejada para atividades compatíveis.</div></div>
+          <div class="dicas-num"><span>5</span><div><strong>Máquina de lavar eficiente</strong><br>Use a capacidade adequada e evite ciclos desnecessários.</div></div>
+          <div class="dicas-num"><span>6</span><div><strong>Evite lavar calçadas com mangueira</strong><br>Varra primeiro e use água só quando realmente necessário.</div></div>
+          <div class="dicas-num"><span>7</span><div><strong>Cuide das fontes de água</strong><br>Não jogue lixo, óleo ou produtos químicos em rios, lagos ou bueiros.</div></div>
+        </div>
+        <div class="page-footer">12</div>
+      </div>
+
+      <!-- 13. CONCLUSÃO -->
+      <div class="page">
+        <div class="page-content">
+          <h2>Conclusão</h2>
+          <p>A água é muito mais do que um recurso utilizado para beber, cozinhar, tomar banho ou limpar. Ela está diretamente relacionada à vida, à saúde, aos ecossistemas e ao funcionamento da sociedade.</p>
+          <p>Ao estudar a água pela <strong>Biologia</strong>, percebemos sua importância para os organismos e os riscos associados à contaminação microbiológica.</p>
+          <p>Pela <strong>Química</strong>, compreendemos que a água pode conter diferentes substâncias e que sua qualidade depende de diversos fatores químicos e físicos.</p>
+          <p>Pela <strong>Matemática</strong>, conseguimos transformar o consumo e o desperdício em números, permitindo comparar situações, fazer estimativas e compreender a dimensão das perdas.</p>
+          <p>O conhecimento científico pode contribuir para mudar hábitos. Fechar uma torneira, consertar um vazamento, reduzir desperdícios e evitar a contaminação das fontes de água são atitudes simples, mas importantes.</p>
+          <div class="highlight" style="text-align:center; font-size:1.05rem; margin-top:16px; font-family:'Poppins',sans-serif;">
+            <strong>Cuidar da água é cuidar da vida.</strong>
+          </div>
+        </div>
+        <div class="page-footer">13</div>
+      </div>
+
+      <!-- 14. REFERÊNCIAS + CONTRACAPA -->
+      <div class="page page-cover" data-density="hard">
+        <div style="text-align:left; max-width:92%;">
+          <h2 style="color:white; border:none; font-size:1.2rem; margin-bottom:14px; font-family:'Poppins',sans-serif;">Referências</h2>
+          <p style="font-size:0.75rem; line-height:1.55; opacity:0.95;">
+            • OMS – Drinking-water (2023)<br>
+            • OMS – Guidelines for drinking-water quality (2026)<br>
+            • USGS – O Ciclo d’água / The Water Cycle<br>
+            • EPA – Types of Drinking Water Contaminants (2026)
+          </p>
+          <br>
+          <p style="text-align:center; font-size:0.9rem; margin-top:20px; line-height:1.6; font-family:'Poppins',sans-serif;">
+            Revista educativa interdisciplinar<br>
+            <strong>Matemática • Química • Biologia</strong><br><br>
+            Aluna: <strong>Anna Luíza e Dafne Vitória</strong> — 1ª série<br>
+            Colégio Estadual Arnaldo Busato<br>
+            Professores: Gustavo, Sandra e Flávia<br><br>
+            2026
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const pageFlip = new St.PageFlip(document.getElementById('book'), {
+      width: 420,          // largura base
+      height: 580,         // altura base
+      size: 'stretch',     // se adapta ao espaço disponível
+      minWidth: 280,       // mínimo para celular
+      maxWidth: 920,       // máximo para computador
+      minHeight: 400,
+      maxHeight: 1300,
+      drawShadow: true,
+      flippingTime: 700,
+      usePortrait: true,   // modo retrato no celular
+      showCover: true,
+      mobileScrollSupport: true,
+      maxShadowOpacity: 0.45,
+      useMouseEvents: true,
+      swipeDistance: 30
+    });
+
+    pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+    document.getElementById('page-total').innerText = pageFlip.getPageCount();
+   
+    pageFlip.on('flip', (e) => {
+      document.getElementById('page-current').innerText = e.data + 1;
+    });
+
+    // Ajuste automático ao girar o celular
+    window.addEventListener('resize', () => {
+      // O PageFlip já lida bem com resize quando size: 'stretch'
+    });
+  </script>
+</body>
+</html>
